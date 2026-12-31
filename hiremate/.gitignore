@@ -1,0 +1,12 @@
+.env
+
+.venv/
+venv/
+
+langchain_cache.db
+.langchain_cache.db
+
+__pycache__/
+*.py[cod]
+
+*.pdf
