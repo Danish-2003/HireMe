@@ -12,10 +12,8 @@ phone = response['resume']['contact']['phone']
 print(f"phone number is {phone}")
 
 def get_ats(response):
-    score = response.get('ats_score','N/A')
-    
+    score = response.get('ats_score','N/A') 
     return score
     
-
 ats = get_ats(response)
 print(f"The ATS Score is : {ats}")

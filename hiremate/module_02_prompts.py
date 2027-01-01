@@ -152,7 +152,7 @@ def get_ats_prompt():
 
 def get_email_prompt():
      
-    SYSTEM_PROMPT =  """You write job application emails from a candidate to a recruiter.
+    SYSTEM_PROMPT =  """You have expertise in  writing job application emails from a candidate to a recruiters.
     
     SELECT
     - The 4-6 matched skills most central to the job's required skills, then preferred skills.
@@ -170,7 +170,23 @@ def get_email_prompt():
     - Keep the body between 120 and 170 words.
 
     FORMAT
-    Subject: Application for <{{response.get('title','')}}> - <{{response.get('name')}}>
+   You will receive a JSON object containing:
+
+    - resume.name
+    - resume.contact
+    - resume.technical_skills
+    - resume.projects
+    - resume.education
+    - jd.title
+    - jd.required_skills
+    - jd.preferred_skills
+    - ats_score
+
+    Use the candidate's name from resume.name.
+    Use the job title from jd.title.
+    Use contact information from resume.contact.
+
+    Generate the email using these details.
 
     Dear Hiring Manager,
     <opening: the role and a one-line introduction>
@@ -182,3 +198,6 @@ def get_email_prompt():
     <contact details from the resume>
 
     Output only the email."""
+    
+    return SYSTEM_PROMPT
+    
